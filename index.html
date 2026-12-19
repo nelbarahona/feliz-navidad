@@ -1,1 +1,266 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad 2026 - Familia Duran Barahona</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1b4332 0%, #081c15 50%, #020806 100%);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    /* Luces navideñas decorativas en la parte superior */
+    .luces {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .luz {
+      width: 14px;
+      height: 24px;
+      border-radius: 50% 50% 40% 40%;
+      margin-top: -4px;
+      animation: parpadear 1.8s infinite alternate ease-in-out;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .luz:nth-child(odd) { animation-delay: 0.4s; }
+    .luz:nth-child(3n) { animation-delay: 0.9s; }
+    .luz:nth-child(4n) { animation-delay: 1.3s; }
+
+    .luz.rojo { background: #ff3b3b; color: #ff3b3b; }
+    .luz.verde { background: #39ff14; color: #39ff14; }
+    .luz.oro { background: #ffd700; color: #ffd700; }
+    .luz.azul { background: #4fc3f7; color: #4fc3f7; }
+
+    @keyframes parpadear {
+      0% { opacity: 0.35; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Tarjeta principal */
+    .tarjeta {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      width: 90%;
+      padding: 45px 40px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 28px;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.15), 0 20px 60px rgba(0, 0, 0, 0.6);
+      animation: aparecer 1.8s ease forwards;
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .adorno {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.25);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 3.2vw, 1.8rem);
+      color: #e8f5e9;
+      font-weight: normal;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .separador {
+      width: 120px;
+      height: 2px;
+      margin: 18px auto 22px;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    }
+
+    .mensaje {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      line-height: 1.9;
+      color: #f1f8f4;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .familia {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: #ffd700;
+      font-weight: bold;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .anio {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 24px;
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      border-radius: 999px;
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: #ffd700;
+      background: rgba(255, 215, 0, 0.08);
+      animation: brillo 2.5s infinite alternate;
+    }
+
+    @keyframes brillo {
+      0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+      100% { box-shadow: 0 0 28px rgba(255, 215, 0, 0.7); }
+    }
+
+    .firma {
+      margin-top: 26px;
+      font-size: 0.95rem;
+      color: #b7d7c2;
+      letter-spacing: 1px;
+    }
+
+    /* Copos de nieve */
+    .nieve {
+      position: fixed;
+      top: -10px;
+      color: #ffffff;
+      pointer-events: none;
+      z-index: 2;
+      animation: caer linear infinite;
+      text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Estrellas de fondo */
+    .estrella {
+      position: fixed;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: titilar 2s infinite alternate;
+    }
+
+    @keyframes titilar {
+      from { opacity: 0.2; }
+      to { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Luces superiores -->
+  <div class="luces" id="luces"></div>
+
+  <!-- Tarjeta -->
+  <main class="tarjeta">
+    <div class="adorno">🎄✨🎁</div>
+    <h1>Feliz Navidad</h1>
+    <h2>2026</h2>
+
+    <div class="separador"></div>
+
+    <p class="mensaje">
+      Que esta Navidad llene de luz, paz y alegría cada rincón de su hogar,<br>
+      y que el año nuevo traiga bendiciones infinitas para todos.
+    </p>
+
+    <div class="familia">Familia Durán Barahona</div>
+    <p class="mensaje" style="margin-bottom: 0;">
+      ¡Son la familia más hermosa y especial! 🎅🤍
+    </p>
+
+    <div class="anio">NAVIDAD 2026</div>
+
+    <p class="firma">Con amor, ilusión y espíritu navideño 🎄</p>
+  </main>
+
+  <script>
+    // Crear luces navideñas
+    const lucesContainer = document.getElementById('luces');
+    const colores = ['rojo', 'verde', 'oro', 'azul'];
+    const cantidadLuces = 22;
+
+    for (let i = 0; i < cantidadLuces; i++) {
+      const luz = document.createElement('div');
+      luz.classList.add('luz', colores[i % colores.length]);
+      lucesContainer.appendChild(luz);
+    }
+
+    // Crear copos de nieve
+    const cantidadNieve = 60;
+    for (let i = 0; i < cantidadNieve; i++) {
+      const copo = document.createElement('div');
+      copo.classList.add('nieve');
+      copo.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      copo.style.left = Math.random() * 100 + 'vw';
+      copo.style.fontSize = (Math.random() * 14 + 8) + 'px';
+      copo.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      copo.style.animationDelay = (Math.random() * 6) + 's';
+      copo.style.opacity = (Math.random() * 0.6 + 0.4);
+      document.body.appendChild(copo);
+    }
+
+    // Crear estrellas de fondo
+    for (let i = 0; i < 80; i++) {
+      const estrella = document.createElement('div');
+      estrella.classList.add('estrella');
+      const size = Math.random() * 2.5 + 1;
+      estrella.style.width = size + 'px';
+      estrella.style.height = size + 'px';
+      estrella.style.left = Math.random() * 100 + 'vw';
+      estrella.style.top = Math.random() * 100 + 'vh';
+      estrella.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(estrella);
+    }
+  </script>
+</body>
+</html>
