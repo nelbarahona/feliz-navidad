@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feliz Navidad 2026 - Familia Duran Barahona</title>
+  <title>Feliz Navidad 2026 - Familia Durán Barahona</title>
   <style>
     * {
       margin: 0;
@@ -17,14 +16,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: radial-gradient(circle at top, #1b4332 0%, #081c15 50%, #020806 100%);
+      background: radial-gradient(circle at 50% 20%, #0b3d2e 0%, #041a12 45%, #010503 100%);
       font-family: 'Georgia', 'Times New Roman', serif;
       overflow: hidden;
       position: relative;
       color: #fff;
     }
 
-    /* Luces navideñas decorativas en la parte superior */
+    /* ===== LUCES SUPERIORES ===== */
     .luces {
       position: fixed;
       top: 0;
@@ -33,7 +32,7 @@
       display: flex;
       justify-content: space-around;
       padding: 0 10px;
-      z-index: 5;
+      z-index: 20;
       pointer-events: none;
     }
 
@@ -43,7 +42,7 @@
       border-radius: 50% 50% 40% 40%;
       margin-top: -4px;
       animation: parpadear 1.8s infinite alternate ease-in-out;
-      box-shadow: 0 0 18px currentColor;
+      box-shadow: 0 0 18px currentColor, 0 0 40px currentColor;
     }
 
     .luz:nth-child(odd) { animation-delay: 0.4s; }
@@ -60,23 +59,36 @@
       100% { opacity: 1; transform: scale(1.08); }
     }
 
-    /* Tarjeta principal */
+    /* ===== TARJETA PRINCIPAL ===== */
     .tarjeta {
       position: relative;
       z-index: 10;
-      max-width: 680px;
+      max-width: 720px;
       width: 90%;
-      padding: 45px 40px;
+      padding: 48px 42px 40px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 28px;
-      box-shadow: 0 0 50px rgba(255, 215, 0, 0.15), 0 20px 60px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(0,40,20,0.35));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 215, 0, 0.55);
+      border-radius: 30px;
+      box-shadow:
+        0 0 60px rgba(255, 215, 0, 0.20),
+        0 25px 70px rgba(0, 0, 0, 0.75),
+        inset 0 0 30px rgba(255, 215, 0, 0.06);
       animation: aparecer 1.8s ease forwards;
       opacity: 0;
       transform: translateY(30px) scale(0.97);
+    }
+
+    /* Marco interior dorado decorativo */
+    .tarjeta::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 20px;
+      pointer-events: none;
     }
 
     @keyframes aparecer {
@@ -87,9 +99,10 @@
     }
 
     .adorno {
-      font-size: 2.4rem;
-      margin-bottom: 10px;
+      font-size: 2.6rem;
+      margin-bottom: 6px;
       animation: flotar 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255,215,0,0.6));
     }
 
     @keyframes flotar {
@@ -98,79 +111,164 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
       color: #ffd700;
-      text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.25);
-      margin-bottom: 8px;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      text-shadow:
+        0 0 20px rgba(255, 215, 0, 0.7),
+        0 0 45px rgba(255, 215, 0, 0.35),
+        0 2px 4px rgba(0,0,0,0.8);
+      margin-bottom: 4px;
       letter-spacing: 1px;
+      line-height: 1.1;
     }
 
     h2 {
-      font-size: clamp(1.2rem, 3.2vw, 1.8rem);
-      color: #e8f5e9;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: #f5e6a8;
       font-weight: normal;
-      margin-bottom: 18px;
-      letter-spacing: 2px;
+      margin-bottom: 10px;
+      letter-spacing: 8px;
       text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(255,215,0,0.4);
     }
 
     .separador {
-      width: 120px;
+      width: 160px;
       height: 2px;
-      margin: 18px auto 22px;
-      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+      margin: 18px auto 20px;
+      background: linear-gradient(90deg, transparent, #ffd700, #fff3b0, #ffd700, transparent);
+      box-shadow: 0 0 12px rgba(255,215,0,0.7);
     }
 
     .mensaje {
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-      line-height: 1.9;
+      font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+      line-height: 1.95;
       color: #f1f8f4;
       font-style: italic;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
     }
 
+    /* Cinta dorada para el nombre de la familia */
+    .cinta-familia {
+      position: relative;
+      display: inline-block;
+      margin: 8px auto 16px;
+      padding: 14px 38px;
+      background: linear-gradient(180deg, #f9e27d 0%, #ffd700 45%, #c9a227 100%);
+      border-radius: 10px;
+      box-shadow:
+        0 6px 20px rgba(0,0,0,0.55),
+        0 0 25px rgba(255,215,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+      transform: rotate(-1.2deg);
+    }
+
+    .cinta-familia::before,
+    .cinta-familia::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(180deg, #c9a227, #8a6d12);
+      transform: translateY(-50%) rotate(45deg);
+      z-index: -1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .cinta-familia::before { left: -13px; }
+    .cinta-familia::after { right: -13px; }
+
     .familia {
-      font-size: clamp(1.4rem, 3.5vw, 2rem);
-      color: #ffd700;
+      font-size: clamp(1.4rem, 3.4vw, 2rem);
+      color: #142a12;
       font-weight: bold;
-      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .sub-mensaje {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: #eaf7ee;
+      font-style: italic;
+      margin-bottom: 20px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
     }
 
     .anio {
       display: inline-block;
-      margin-top: 10px;
-      padding: 8px 24px;
-      border: 1px solid rgba(255, 215, 0, 0.6);
+      margin-top: 6px;
+      padding: 9px 30px;
+      border: 1.5px solid rgba(255, 215, 0, 0.75);
       border-radius: 999px;
-      font-size: 1.1rem;
-      letter-spacing: 4px;
+      font-size: 1.05rem;
+      letter-spacing: 5px;
       color: #ffd700;
-      background: rgba(255, 215, 0, 0.08);
+      background: rgba(255, 215, 0, 0.10);
       animation: brillo 2.5s infinite alternate;
+      text-transform: uppercase;
     }
 
     @keyframes brillo {
       0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
-      100% { box-shadow: 0 0 28px rgba(255, 215, 0, 0.7); }
+      100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
     }
 
     .firma {
-      margin-top: 26px;
+      margin-top: 24px;
       font-size: 0.95rem;
       color: #b7d7c2;
       letter-spacing: 1px;
+      font-style: italic;
     }
 
-    /* Copos de nieve */
+    /* ===== BOTÓN DE MÚSICA ===== */
+    .musica-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 50;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,215,0,0.7);
+      background: radial-gradient(circle at 30% 30%, #2e7d4f, #0b3d2e);
+      color: #ffd700;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255,215,0,0.5), 0 8px 20px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .musica-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px rgba(255,215,0,0.9), 0 10px 25px rgba(0,0,0,0.7);
+    }
+
+    .musica-btn.playing {
+      animation: pulsoMusica 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulsoMusica {
+      0%, 100% { box-shadow: 0 0 18px rgba(255,215,0,0.5); }
+      50% { box-shadow: 0 0 38px rgba(255,215,0,1); }
+    }
+
+    /* ===== COPOS DE NIEVE ===== */
     .nieve {
       position: fixed;
       top: -10px;
       color: #ffffff;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
       animation: caer linear infinite;
-      text-shadow: 0 0 8px rgba(255,255,255,0.8);
+      text-shadow: 0 0 8px rgba(255,255,255,0.9);
     }
 
     @keyframes caer {
@@ -179,7 +277,7 @@
       }
     }
 
-    /* Estrellas de fondo */
+    /* ===== ESTRELLAS DE FONDO ===== */
     .estrella {
       position: fixed;
       background: #fff;
@@ -190,8 +288,45 @@
     }
 
     @keyframes titilar {
-      from { opacity: 0.2; }
-      to { opacity: 0.9; }
+      from { opacity: 0.15; }
+      to { opacity: 0.95; }
+    }
+
+    /* ===== DESTELLOS DORADOS ===== */
+    .destello {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #fff8c4, #ffd700 60%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: destellar 3s infinite ease-in-out;
+    }
+
+    @keyframes destellar {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.6); }
+    }
+
+    /* ===== ÁRBOL DECORATIVO CSS (opcional sutil) ===== */
+    .arbol-lado {
+      position: fixed;
+      bottom: 0;
+      left: 2%;
+      font-size: 9rem;
+      z-index: 1;
+      opacity: 0.18;
+      pointer-events: none;
+      filter: drop-shadow(0 0 20px rgba(0,255,100,0.3));
+      animation: flotar 6s ease-in-out infinite;
+    }
+
+    @media (max-width: 600px) {
+      .tarjeta { padding: 34px 22px 30px; }
+      .cinta-familia { padding: 12px 22px; }
+      .arbol-lado { font-size: 6rem; left: -10px; }
+      .musica-btn { width: 50px; height: 50px; font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -199,6 +334,9 @@
 
   <!-- Luces superiores -->
   <div class="luces" id="luces"></div>
+
+  <!-- Árbol decorativo de fondo -->
+  <div class="arbol-lado">🎄</div>
 
   <!-- Tarjeta -->
   <main class="tarjeta">
@@ -213,21 +351,33 @@
       y que el año nuevo traiga bendiciones infinitas para todos.
     </p>
 
-    <div class="familia">Familia Durán Barahona</div>
-    <p class="mensaje" style="margin-bottom: 0;">
-      ¡Son la familia más hermosa y especial! 🎅🤍
-    </p>
+    <div class="cinta-familia">
+      <div class="familia">Familia Durán Barahona</div>
+    </div>
+
+    <p class="sub-mensaje">¡Son la familia más hermosa y especial! 🎅🤍</p>
 
     <div class="anio">NAVIDAD 2026</div>
 
     <p class="firma">Con amor, ilusión y espíritu navideño 🎄</p>
   </main>
 
+  <!-- Botón de música -->
+  <button class="musica-btn" id="musicaBtn" title="Reproducir / Pausar música">
+    🎵
+  </button>
+
+  <!-- Audio (coloca tu archivo MP3 en la misma carpeta o cambia la ruta) -->
+  <audio id="musica" loop>
+    <source src="navidad.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
   <script>
-    // Crear luces navideñas
+    // ===== LUCES NAVIDEÑAS =====
     const lucesContainer = document.getElementById('luces');
     const colores = ['rojo', 'verde', 'oro', 'azul'];
-    const cantidadLuces = 22;
+    const cantidadLuces = 24;
 
     for (let i = 0; i < cantidadLuces; i++) {
       const luz = document.createElement('div');
@@ -235,8 +385,8 @@
       lucesContainer.appendChild(luz);
     }
 
-    // Crear copos de nieve
-    const cantidadNieve = 60;
+    // ===== COPOS DE NIEVE =====
+    const cantidadNieve = 70;
     for (let i = 0; i < cantidadNieve; i++) {
       const copo = document.createElement('div');
       copo.classList.add('nieve');
@@ -249,8 +399,8 @@
       document.body.appendChild(copo);
     }
 
-    // Crear estrellas de fondo
-    for (let i = 0; i < 80; i++) {
+    // ===== ESTRELLAS DE FONDO =====
+    for (let i = 0; i < 90; i++) {
       const estrella = document.createElement('div');
       estrella.classList.add('estrella');
       const size = Math.random() * 2.5 + 1;
@@ -261,6 +411,51 @@
       estrella.style.animationDelay = Math.random() * 3 + 's';
       document.body.appendChild(estrella);
     }
+
+    // ===== DESTELLOS DORADOS =====
+    for (let i = 0; i < 18; i++) {
+      const destello = document.createElement('div');
+      destello.classList.add('destello');
+      destello.style.left = Math.random() * 100 + 'vw';
+      destello.style.top = Math.random() * 100 + 'vh';
+      destello.style.animationDelay = Math.random() * 3 + 's';
+      destello.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      document.body.appendChild(destello);
+    }
+
+    // ===== CONTROL DE MÚSICA =====
+    const musica = document.getElementById('musica');
+    const musicaBtn = document.getElementById('musicaBtn');
+    let reproduciendo = false;
+
+    musicaBtn.addEventListener('click', () => {
+      if (reproduciendo) {
+        musica.pause();
+        musicaBtn.classList.remove('playing');
+        musicaBtn.textContent = '🎵';
+        reproduciendo = false;
+      } else {
+        musica.play().then(() => {
+          musicaBtn.classList.add('playing');
+          musicaBtn.textContent = '🔊';
+          reproduciendo = true;
+        }).catch(() => {
+          alert('No se pudo reproducir el audio. Asegúrate de colocar el archivo navidad.mp3 en la misma carpeta.');
+        });
+      }
+    });
+
+    // Intento de reproducción automática al primer clic en cualquier parte
+    document.body.addEventListener('click', function autoPlay() {
+      if (!reproduciendo) {
+        musica.play().then(() => {
+          musicaBtn.classList.add('playing');
+          musicaBtn.textContent = '🔊';
+          reproduciendo = true;
+        }).catch(() => {});
+      }
+      document.body.removeEventListener('click', autoPlay);
+    }, { once: true });
   </script>
 </body>
 </html>
